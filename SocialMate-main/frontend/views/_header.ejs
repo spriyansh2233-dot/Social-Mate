@@ -1,0 +1,41 @@
+<header id="layout-header">
+  <div class="container header-container">
+    <div class="brand-logo">
+      <a href="/">
+        <i class="fa-solid fa-earth-americas"></i> SocialMate
+      </a>
+    </div>
+
+    <nav class="auth-links">
+      <ul>
+        <% if (locals.user){ %>
+          <li>
+            <a href="/" title="Home"><i class="fa-solid fa-house"></i> Home</a>
+          </li>
+          <li class="profile-link">
+            <a href="/user/profile/<%= user.id%>">
+              <% if(user.avatar) { %>
+                <img src="<%= user.avatar %>" alt="avatar" class="nav-avatar">
+              <% } else { %>
+                <i class="fa-solid fa-circle-user"></i>
+              <% } %>
+              <%= user.name.split(' ')[0] %>
+            </a>
+          </li>
+          <li>
+            <a href="/user/sign-out" class="btn btn-secondary btn-sm" title="Sign Out">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </a>
+          </li>
+        <% } else { %>
+          <li>
+            <a href="/user/sign-in" class="nav-link">Sign In</a>
+          </li>
+          <li>
+            <a href="/user/sign-up" class="btn btn-primary">Get Started</a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+  </div>
+</header>

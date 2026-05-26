@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="<%= assetPath('css/userProfile.css') %>" />
+
+<div class="profile-container container">
+  <div class="profile-header-card card">
+    <div class="profile-cover"></div>
+    <div class="profile-info-section">
+      <div class="profile-avatar-wrapper">
+        <% if(profile_user.avatar) { %>
+          <img src="<%= profile_user.avatar %>" alt="<%= profile_user.name %>" class="profile-avatar-large" />
+        <% } else { %>
+          <i class="fa-solid fa-circle-user profile-avatar-placeholder-large"></i>
+        <% } %>
+      </div>
+      
+      <div class="profile-details">
+        <h1 class="profile-name"><%= profile_user.name %></h1>
+        <p class="profile-email"><%= profile_user.email %></p>
+      </div>
+
+      <div class="profile-actions">
+        <% if(user.id == profile_user.id){ %>
+          <!-- Own Profile: Update Form -->
+          <button class="btn btn-primary" onclick="document.getElementById('updateProfileModal').style.display='block'">
+            <i class="fa-solid fa-pen"></i> Edit Profile
+          </button>
+        <% } else { %>
+          <!-- Other User's Profile: Friendship Status -->
+          <% let isFriend = false %>
+          <% for(let friend of locals.populated_user.friends){ %>
+            <% if(friend.to_user == profile_user.id || friend.from_user == profile_user.id){ %>
+              <% isFriend = true %>
+            <% } %>
+          <% } %>
+
+          <% if(isFriend){ %>
+            <a class="btn btn-secondary toggle-btn" href="/friends/add-friend/?id=<%= profile_user.id %>">
+              <i class="fa-solid fa-user-minus"></i> Remove Friend
+            </a>
+          <% } else { %>
+            <a class="btn btn-primary toggle-btn" href="/friends/add-friend/?id=<%= profile_user.id %>">
+              <i class="fa-solid fa-user-plus"></i> Add Friend
+            </a>
+          <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <% if(user.id == profile_user.id){ %>
+  <!-- Edit Profile Modal -->
+  <div id="updateProfileModal" class="modal" style="display:none;">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Update Profile</h3>
+        <span class="close-modal" onclick="document.getElementById('updateProfileModal').style.display='none'">&times;</span>
+      </div>
+      <form action="/user/update/<%= profile_user.id %>" enctype="multipart/form-data" method="POST" class="auth-form mt-2">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your Name" value="<%= profile_user.name %>" required />
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="Your Email" value="<%= profile_user.email %>" required />
+        </div>
+        <div class="input-group file-input-group">
+          <label>Profile Picture</label>
+          <input type="file" name="avatar" accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full mt-2">Save Changes</button>
+      </form>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<script src="<%= assetPath('js/friend.js')%>"></script>

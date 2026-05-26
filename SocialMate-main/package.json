@@ -4,16 +4,17 @@
     "connect-mongo": "^4.6.0",
     "cookie-parser": "^1.4.5",
     "crypto": "^1.0.1",
+    "dart-sass-middleware": "^0.1.0",
     "del": "^6.0.0",
     "ejs": "^3.1.6",
     "express": "^4.17.1",
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.17.2",
     "jsonwebtoken": "^8.5.1",
+    "mongodb-memory-server": "^11.0.1",
     "mongoose": "^6.0.12",
     "morgan": "^1.10.0",
     "multer": "^1.4.3",
-    "node-sass-middleware": "^0.11.0",
     "passport": "^0.5.0",
     "passport-google-oauth": "^2.0.0",
     "passport-jwt": "^4.0.0",
@@ -22,27 +23,27 @@
     "socket.io": "^4.4.1"
   },
   "name": "socialmate",
-  "description": "��#\u0000 \u0000S\u0000o\u0000c\u0000i\u0000a\u0000l\u0000M\u0000a\u0000t\u0000e\u0000\r\u0000 \u0000",
+  "description": "SocialMate",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon index.js",
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "prod_start": "NODE_ENV=production nodemon index.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AdityaSharma075/SocialMate.git"
+    "url": "git+https://github.com/spriyansh2233-dot/Social-Mate.git"
   },
   "keywords": [
     "SocialMate"
   ],
-  "author": "Aditya Sharma",
+  "author": "Priyansh",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/AdityaSharma075/SocialMate/issues"
+    "url": "https://github.com/spriyansh2233-dot/Social-Mate/issues"
   },
-  "homepage": "https://github.com/AdityaSharma075/SocialMate#readme",
+  "homepage": "https://github.com/spriyansh2233-dot/Social-Mate#readme",
   "devDependencies": {
     "gulp": "^4.0.2",
     "gulp-cssnano": "^2.1.3",

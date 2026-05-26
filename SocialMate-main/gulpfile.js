@@ -9,59 +9,59 @@ gulp.task('css', function (done) {
   console.log('minifying css.....');
 
   gulp
-    .src('./assets/sass/**/*.scss')
+    .src('./frontend/assets/sass/**/*.scss')
     .pipe(sass())
     .pipe(cssnano())
-    .pipe(gulp.dest('./assets.css'));
+    .pipe(gulp.dest('./frontend/assets/css'));
 
   gulp
-    .src('./assets/**/*.css')
+    .src('./frontend/assets/**/*.css')
     .pipe(rev())
-    .pipe(gulp.dest('./public/assets'))
+    .pipe(gulp.dest('./frontend/public/assets'))
     .pipe(
       rev.manifest({
-        cwd: 'public',
+        cwd: 'frontend/public',
         merge: true,
       })
     )
-    .pipe(gulp.dest('./public/assets'));
+    .pipe(gulp.dest('./frontend/public/assets'));
   done();
 });
 
 gulp.task('js', function (done) {
   console.log('minifying js....');
   gulp
-    .src('./assets/**/*.js')
+    .src('./frontend/assets/**/*.js')
     .pipe(uglify())
     .pipe(rev())
-    .pipe(gulp.dest('./public/assets'))
+    .pipe(gulp.dest('./frontend/public/assets'))
     .pipe(
       rev.manifest({
-        cwd: 'public',
+        cwd: 'frontend/public',
         merge: true,
       })
     )
-    .pipe(gulp.dest('./public/assets'));
+    .pipe(gulp.dest('./frontend/public/assets'));
   done();
 });
 
 gulp.task('images', function (done) {
   console.log('compressing images...');
   gulp
-    .src('./assets/**/*.+(png|jpg|gif|svg|jpeg)')
+    .src('./frontend/assets/**/*.+(png|jpg|gif|svg|jpeg)')
     .pipe(rev())
-    .pipe(gulp.dest('./public/assets'))
+    .pipe(gulp.dest('./frontend/public/assets'))
     .pipe(
       rev.manifest({
-        cwd: 'public',
+        cwd: 'frontend/public',
         merge: true,
       })
     )
-    .pipe(gulp.dest('./public/assets'));
+    .pipe(gulp.dest('./frontend/public/assets'));
   done();
 });
 gulp.task('clean:assets', function (done) {
-  del.sync('./public/assets');
+  del.sync('./frontend/public/assets');
   done();
 });
 

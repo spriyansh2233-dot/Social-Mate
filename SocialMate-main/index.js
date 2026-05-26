@@ -1,39 +1,40 @@
 const express = require('express');
 const app = express();
-const env = require('./config/enviornment');
+const env = require('./backend/config/enviornment');
 const logger = require('morgan');
 
 const expressLayouts = require('express-ejs-layouts');
-const port = 8000;
-const db = require('./config/mongoose');
+const port = process.env.PORT || 8001;
+const db = require('./backend/config/mongoose');
 const cookieParser = require('cookie-parser');
 const session = require('express-session');
 
 const chatServer = require('http').createServer(app);
-const chatSockets = require('./config/chat_sockets').chatSockets(chatServer);
+const chatSockets = require('./backend/config/chat_sockets').chatSockets(chatServer);
 chatServer.listen(5000);
 console.log('Chat server is running on :: 5000');
 const passport = require('passport');
-const passportJwt = require('./config/passport-jwt-strategy');
-const passportLocal = require('./config/passport-local-strategy');
-const passportGoogle = require('./config/passport-google-oauth2-strategy');
+const passportJwt = require('./backend/config/passport-jwt-strategy');
+const passportLocal = require('./backend/config/passport-local-strategy');
+const passportGoogle = require('./backend/config/passport-google-oauth2-strategy');
 const flash = require('connect-flash');
-const customMWare = require('./config/middleware');
+const customMWare = require('./backend/config/middleware');
 const path = require('path');
-require('./config/view-helpers')(app);
+require('./backend/config/view-helpers')(app);
 
 const MongoStore = require('connect-mongo');
-const sassMiddleware = require('node-sass-middleware');
+const sassMiddleware = require('dart-sass-middleware');
 if (env.name == 'development') {
-  app.use(
-    sassMiddleware({
-      src: path.join(__dirname, env.asset_path, '/scss'),
-      dest: path.join(__dirname, env.asset_path, '/css'),
-      debug: true,
-      outputStyle: 'extended',
-      prefix: '/css',
-    })
-  );
+  // dart-sass-middleware throws ERR_INVALID_ARG_TYPE in newer Node versions
+  // app.use(
+  //   sassMiddleware({
+  //     src: path.join(__dirname, env.asset_path, '/scss'),
+  //     dest: path.join(__dirname, env.asset_path, '/css'),
+  //     debug: true,
+  //     outputStyle: 'extended',
+  //     prefix: '/css',
+  //   })
+  // );
 }
 
 app.use(express.urlencoded({extended : false}));
@@ -51,21 +52,20 @@ app.set('layout extractScripts', true);
 
 // setting up the view engine
 app.set('view engine', 'ejs');
-app.set('views', './views');
+app.set('views', './frontend/views');
 app.use(
   session({
     name: 'SocialMate',
-    // TODO change the secret before deployment in production mode
     secret: env.session_cokkie_key,
     saveUninitialized: false,
     resave: false,
     // cookie: {
     //     maxAge: (1000 * 60 * 100)
     // }
-    store: MongoStore.create({
-      mongoUrl: `mongodb+srv://${env.db}`,
-      autoRemove: 'disabled',
-    }),
+    // store: MongoStore.create({
+    //   mongoUrl: env.db,
+    //   autoRemove: 'disabled',
+    // }),
   })
 );
 
@@ -79,7 +79,7 @@ app.use(passport.setAuthenticatedUser);
 app.use(flash());
 app.use(customMWare.setFlash);
 //use express router
-app.use('/', require('./routes'));
+app.use('/', require('./backend/routes'));
 
 app.listen(port, function (err) {
   if (err) {

@@ -1,0 +1,67 @@
+<link rel="stylesheet" href="<%= assetPath('css/post.css') %>" />
+
+<li id="post-<%= post._id %>" class="card post-card">
+  <div class="post-header">
+    <div class="post-author-info">
+      <% if(post.user.avatar) { %>
+        <img src="<%= post.user.avatar %>" alt="avatar" class="tiny-avatar">
+      <% } else { %>
+        <i class="fa-solid fa-circle-user tiny-avatar-placeholder"></i>
+      <% } %>
+      <div class="author-details">
+        <h5 class="author-name"><%= post.user.name %></h5>
+        <small class="post-time">Just now</small>
+      </div>
+    </div>
+    
+    <% if (locals.user && locals.user.id == post.user.id){ %>
+    <a class="delete-post-button" href="/posts/destroy/<%= post.id %>" title="Delete Post">
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+    </a>
+    <% } %>
+  </div>
+
+  <div class="post-body">
+    <p><%= post.content %></p>
+  </div>
+  
+  <div class="post-footer">
+    <div class="post-actions-bar">
+      <% if (locals.user){ %>
+      <a class="toggle-like-button action-btn" data-likes="<%= post.likes.length %>" href="/likes/toggle/?id=<%=post._id%>&type=Post">
+        <i class="fa-regular fa-heart"></i> <span><%= post.likes.length %> Likes</span>
+      </a>
+      <% } else { %>
+      <span class="action-btn inactive"><i class="fa-regular fa-heart"></i> <%= post.likes.length %> Likes</span>
+      <% } %>
+      
+      <span class="action-btn"><i class="fa-regular fa-comment"></i> <%= post.comments.length %> Comments</span>
+      <span class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</span>
+    </div>
+  </div>
+
+  <div class="post-comments-section">
+    <% if (locals.user){ %>
+    <form id="post-<%= post._id %>-comments-form" action="/comments/create" method="POST" class="comment-form">
+      <div class="comment-input-wrapper">
+         <% if(user.avatar) { %>
+            <img src="<%= user.avatar %>" alt="avatar" class="tiny-avatar">
+         <% } else { %>
+            <i class="fa-solid fa-circle-user tiny-avatar-placeholder"></i>
+         <% } %>
+        <input type="text" name="content" placeholder="Write a comment..." required />
+        <input type="hidden" name="post" value="<%= post._id %>" />
+        <button type="submit" class="comment-submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </form>
+    <% } %>
+
+    <div class="post-comments-list">
+      <ul id="post-comments-<%= post._id %>" class="comments-container">
+        <% for (comment of post.comments){%> 
+          <%- include('_comments') -%> 
+        <%} %>
+      </ul>
+    </div>
+  </div>
+</li>

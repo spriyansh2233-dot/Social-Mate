@@ -1,0 +1,138 @@
+<link rel="stylesheet" href="<%= assetPath('css/home.css')%>" />
+
+<% if(!locals.user) { %>
+  <!-- Landing Page for Guests -->
+  <div class="landing-hero">
+    <div class="hero-content">
+      <div class="hero-badge">SocialMate 2.0</div>
+      <h1 class="hero-title">The <span class="text-highlight">Digital Sanctuary</span> for your Connections.</h1>
+      <p class="hero-subtitle">Experience a premium, distraction-free environment to connect, share ideas, and engage with your community.</p>
+      <div class="hero-actions">
+        <a href="/user/sign-up" class="btn btn-primary btn-lg">Join the Community</a>
+        <a href="/user/sign-in" class="btn btn-secondary btn-lg">Sign In</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glass-card">
+        <div class="glass-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="mock-user">SocialMate Concept</div>
+        </div>
+        <div class="glass-body">
+          <p>This is what an elegant social network feels like. No clutter. Pure connection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="features-section container">
+    <div class="feature-card">
+      <i class="fa-solid fa-bolt feature-icon"></i>
+      <h3>Lightning Fast</h3>
+      <p>Built on modern Node.js architecture for real-time interactions.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-shield-halved feature-icon"></i>
+      <h3>Secure & Private</h3>
+      <p>Your connections are protected with top-tier authentication.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-paintbrush feature-icon"></i>
+      <h3>Stunning Design</h3>
+      <p>A beautiful UI crafted to enhance your daily experience.</p>
+    </div>
+  </section>
+
+<% } else { %>
+  <!-- Dashboard Feed Layout for Logged in Users -->
+  <div class="dashboard-container container">
+    
+    <!-- Left Sidebar (Profile Summary) -->
+    <aside class="sidebar-left">
+      <div class="card profile-summary-card">
+        <% if(user.avatar) { %>
+          <img src="<%= user.avatar %>" alt="avatar" class="summary-avatar">
+        <% } else { %>
+          <i class="fa-solid fa-circle-user summary-avatar-placeholder"></i>
+        <% } %>
+        <h3><%= user.name %></h3>
+        <p class="user-email"><%= user.email %></p>
+        <a href="/user/profile/<%= user.id %>" class="btn btn-secondary btn-full mt-1">View Profile</a>
+      </div>
+    </aside>
+
+    <!-- Main Feed -->
+    <section class="feed-main">
+      <div class="card create-post-card">
+        <form action="/posts/create" id="new-post-form" method="POST">
+          <div class="post-input-wrapper">
+             <% if(user.avatar) { %>
+                <img src="<%= user.avatar %>" alt="avatar" class="tiny-avatar">
+             <% } else { %>
+                <i class="fa-solid fa-circle-user tiny-avatar-placeholder"></i>
+             <% } %>
+            <textarea
+              name="content"
+              rows="2"
+              placeholder="What's on your mind, <%= user.name.split(' ')[0] %>?"
+              required
+            ></textarea>
+          </div>
+          <div class="post-actions">
+            <div class="action-icons">
+              <i class="fa-regular fa-image" title="Attach Image"></i>
+              <i class="fa-solid fa-link" title="Attach Link"></i>
+            </div>
+            <button type="submit" class="btn btn-primary">Post</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="posts-list-container">
+        <ul>
+          <% for(post of posts){ %> 
+            <%- include('_post') -%> 
+          <%} %>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right Sidebar (Friends) -->
+    <aside class="sidebar-right">
+      <div class="card friends-card">
+        <div class="card-header">
+          <h4>Communities</h4>
+        </div>
+        <ul class="friends-list">
+          <% for(u of all_users){%>
+            <% if(u.id !== user.id) { %>
+              <li class="friend-item">
+                <a href="/user/profile/<%= u.id %>">
+                  <% if(u.avatar) { %>
+                    <img src="<%= u.avatar %>" alt="" class="tiny-avatar">
+                  <% } else { %>
+                    <i class="fa-regular fa-user tiny-avatar-placeholder"></i>
+                  <% } %>
+                  <span><%= u.name %></span>
+                </a>
+              </li>
+            <% } %>
+          <% } %>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+<% } %>
+
+<% if(locals.user) { %>
+  <script src="<%= assetPath('js/home_post_comments.js')%>"></script>
+  <script src="<%= assetPath('js/home_post.js')%>"></script>
+  <script src="<%= assetPath('js/like_posts_comments.js')%>"></script>
+  <script>
+    $('.toggle-like-button').each(function () {
+      let self = this;
+      let toggleLike = new ToggleLike(self);
+    });
+  </script>
+<% } %>
